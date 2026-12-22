@@ -10,7 +10,7 @@ window.GAME_CONFIG = {
 
   /* ---- names & titles ---- */
   title: "Our Little Farm",
-  subtitle: "a little world we grow together",
+  subtitle: "Christmas on our little farm",
   farmName: "Moonberry Farm",
   playerName: "Tony",
   recipientName: "my love",

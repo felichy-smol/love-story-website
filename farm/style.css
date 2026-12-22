@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+@font-face {font-family:'Press Start 2P';src:url(press-start-2p.woff2) format('woff2');font-display:swap}
+@font-face {font-family:VT323;src:url(vt323.woff2) format('woff2');font-display:swap}
 
 :root {
   --ink: #3c3227;
@@ -277,6 +278,12 @@ html, body {
 .shop-row .buy { margin: 0; padding: 8px 12px; font-size: 9px; }
 
 /* title screen */
+#title {background:radial-gradient(ellipse at 50% 38%,#945262ee,#321e36fa);overflow:auto}
+#title .panel {margin:auto}
+#title .title-art {border-color:#ffcf91}
+#title .hint-keys {color:#ffe0b9}
+#title .btn {background:#9e2d41;color:#fff4d4;border-color:#ffcf91}
+#title .btn:hover {background:#186551}
 #title .panel { background: transparent; border: none; box-shadow: none; }
 .title-art {
   width: 100%;

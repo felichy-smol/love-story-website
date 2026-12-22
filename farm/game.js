@@ -759,23 +759,33 @@
     else { c.fillStyle = '#5f9b46'; c.fillRect(7, 8, 2, 6); c.fillStyle = '#e6b84a'; c.fillRect(5, 5, 6, 5); c.fillStyle = '#f3d27a'; c.fillRect(6, 4, 4, 4); }
   }
 
+  function winterPine(g, x, y, decorated) {
+    g.fillStyle = P.woodDark;
+    g.fillRect(x - 2, y - 5, 4, 6);
+    for (var layer = 2; layer >= 0; layer--) {
+      for (var row = 0; row < 7; row++) {
+        var half = 1 + layer + Math.floor(row * 0.8);
+        g.fillStyle = row < 2 ? '#fff7ed' : row < 5 ? '#327266' : '#1c504d';
+        g.fillRect(x - half, y - 21 + layer * 5 + row, half * 2, 1);
+      }
+    }
+    if (decorated) {
+      g.fillStyle = '#ffcb57';
+      g.fillRect(x - 1, y - 24, 2, 5);
+      g.fillRect(x - 2, y - 23, 4, 2);
+      g.fillRect(x + 2, y - 13, 2, 2);
+      g.fillRect(x - 5, y - 8, 2, 2);
+      g.fillStyle = '#ff5364';
+      g.fillRect(x - 2, y - 17, 2, 2);
+      g.fillRect(x - 2, y - 10, 2, 2);
+      g.fillRect(x + 3, y - 7, 2, 2);
+    }
+  }
   function drawTree(x, y) {
     var bx = x * TILE, by = y * TILE;
     var sway = Math.round(Math.sin(perfNow * 0.001 + x) * 0.7);
     var cx = bx + 8, cy = by + 8 + sway;
-    // trunk + roots
-    R(cx - 2, cy + 3, 4, 8, P.woodDark);
-    R(cx - 2, cy + 3, 2, 8, P.wood);
-    R(cx - 4, cy + 10, 8, 2, P.woodDark);
-    // rounded layered canopy
-    disc(cx, cy, 8, P.grassDark);
-    disc(cx, cy - 1, 7, P.grass);
-    disc(cx - 2, cy - 2, 4, P.grassLite);
-    disc(cx + 1, cy - 3, 3, P.sage);
-    R(cx - 6, cy + 3, 2, 2, P.grassLite);
-    R(cx + 5, cy + 4, 2, 2, P.grassDark);
-    // blossom dots on some trees
-    if (hash(x, y) > 0.55) { R(cx - 3, cy, 2, 2, P.pinkSoft); R(cx + 3, cy + 2, 2, 2, P.pinkSoft); }
+    winterPine(ctx, cx, cy + 10, hash(x, y) > 0.28);
   }
   function drawRock(x, y) {
     var bx = x * TILE, by = y * TILE, cx = bx + 8, cy = by + 10;
@@ -881,14 +891,18 @@
       var half = 6 + (r / 40) * (w / 2 + 2);
       R(cx - half, y - 4 + r, half * 2, 1, (r % 10 < 5) ? P.roof : P.roofDark);
     }
-    R(cx - 8, y - 6, 16, 4, P.roofDark); // ridge
+    R(cx - 8, y - 6, 16, 4, '#fffaf3');
+    R(x - 6, y + 32, w + 12, 4, '#fffaf3');
+    for (var bulb = 0; bulb <= w; bulb += 6) {
+      R(x + bulb, y + 36, 2, 3, bulb % 12 ? '#c42a46' : '#ffba28');
+    }
     // chimney
     R(x + 12, y - 2, 8, 14, P.stoneDark);
     R(x + 12, y - 2, 8, 3, P.stone);
     // windows
     function window_(wx, wy) {
       R(wx, wy, 14, 14, P.woodDark);
-      R(wx + 2, wy + 2, 10, 10, P.sky);
+      R(wx + 2, wy + 2, 10, 10, '#ffd276');
       R(wx + 7, wy + 2, 1, 10, P.woodDark);
       R(wx + 2, wy + 7, 10, 1, P.woodDark);
       // flower box
@@ -907,6 +921,9 @@
     R(dcx - 7, dtop + 1, 14, 2, '#a97a4e');
     R(dcx - 1, dtop + 12, 1, 16, P.woodDark);
     R(dcx + 3, dtop + 15, 2, 2, P.gold);
+    disc(dcx, dtop + 8, 5, '#17604f');
+    disc(dcx, dtop + 8, 2, P.wood);
+    R(dcx - 3, dtop + 11, 6, 2, '#de3048');
     // small stone doorstep
     R(dcx - 8, dtop + 29, 16, 3, P.stoneDark);
     R(dcx - 8, dtop + 29, 16, 1, P.stone);
@@ -1045,12 +1062,10 @@
           if (hash(tx, ty + 9) > 0.85) R(bx + 5, by + 11, 2, 1, '#c3ac79');
         } else {
           var h = hash(tx, ty);
-          R(bx, by, TILE, TILE, h > 0.5 ? P.grass : P.grassDark);
-          if (h > 0.42) R(bx + 1, by + 1, 14, 14, P.grass);
+          R(bx, by, TILE, TILE, '#e1e9fa');
           var b1 = hash(tx + 21, ty + 13);
-          if (b1 > 0.55) { R(bx + 3, by + 6, 1, 3, P.grassLite); R(bx + 4, by + 7, 1, 2, P.grassLite); }
-          if (b1 > 0.8) R(bx + 10, by + 9, 1, 3, P.grassLite);
-          if (b1 < 0.12) R(bx + 8, by + 4, 1, 2, P.grassDark);
+          if (b1 > 0.3) R(bx + 3, by + 6, 4, 1, '#fff');
+          if (h < 0.25) R(bx + 8, by + 4, 3, 1, '#c2d3e9');
           var fl = hash(tx + 7, ty + 2);
           if (fl > 0.94) {
             var fc = hash(tx + 3, ty + 5) > 0.5 ? P.pink : P.gold;
@@ -1148,8 +1163,16 @@
     });
 
     ctx.restore();
+    if (!reducedMotion.matches) {
+      for (var flake = 0; flake < 45; flake++) {
+        var speed = 0.009 + (flake % 4) * 0.004;
+        R((flake * 79 + perfNow * 0.005) % VIEW_W,
+          (flake * 47 + perfNow * speed) % VIEW_H, 1 + flake % 2, 1, '#fff');
+      }
+    }
   }
 
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   function drawTrough(x, y) {
     var bx = x * TILE, by = y * TILE;
     R(bx + 1, by + 8, 14, 6, P.wood);
@@ -1230,32 +1253,46 @@
     var g = c.getContext('2d');
     g.imageSmoothingEnabled = false;
     var W = c.width, H = c.height;
-    for (var yy = 0; yy < H; yy++) { g.fillStyle = yy < 60 ? P.sky : (yy < 74 ? P.sage : P.grass); g.fillRect(0, yy, W, 1); }
-    // sun
-    g.fillStyle = P.gold; g.fillRect(250, 16, 16, 16); g.fillRect(252, 12, 12, 24); g.fillRect(246, 20, 24, 8);
+    var sky = g.createLinearGradient(0, 0, 0, 78);
+    sky.addColorStop(0, '#322c53');
+    sky.addColorStop(1, '#f28c87');
+    g.fillStyle = sky;
+    g.fillRect(0, 0, W, H);
+    g.fillStyle = '#fff0bd';
+    g.fillRect(250, 16, 16, 16); g.fillRect(252, 12, 12, 24); g.fillRect(246, 20, 24, 8);
     // hills
-    g.fillStyle = P.grassDark;
+    g.fillStyle = '#e1e9fa';
     for (var i = 0; i < W; i++) { var hh = 74 + Math.sin(i * 0.05) * 5 + Math.sin(i * 0.13) * 3; g.fillRect(i, hh, 1, H - hh); }
     // simple farm vignette
-    drawMini(g, 30, 60, 'tree');
-    drawMini(g, 70, 62, 'tree');
-    drawMini(g, 200, 58, 'tree');
-    drawMini(g, 240, 64, 'tree');
+    for (var n = 0; n < 16; n++) winterPine(g, n * 21, 78 + n % 5, false);
+    g.save();
+    g.scale(3, 3);
+    winterPine(g, 17, 38, true);
+    winterPine(g, 90, 40, true);
+    g.restore();
     // house
     g.fillStyle = P.cream; g.fillRect(120, 60, 70, 40);
     g.fillStyle = P.roof;
     for (var r = 0; r < 22; r++) { var half = 4 + r * 1.7; g.fillRect(155 - half, 40 + r, half * 2, 1); }
     g.fillStyle = P.woodDark; g.fillRect(150, 76, 14, 24);
-    // crops row
-    for (var cx2 = 0; cx2 < 6; cx2++) { g.fillStyle = P.soil; g.fillRect(150 + cx2 * 10, 116, 10, 12); g.fillStyle = P.grass; g.fillRect(152 + cx2 * 10, 110, 6, 6); }
+    g.fillStyle = '#fff9ed'; g.fillRect(115, 59, 81, 4);
+    for (var i = 120; i < 190; i += 6) {
+      g.fillStyle = i % 12 ? '#f54458' : '#ffbd26';
+      g.fillRect(i, 63, 3, 3);
+    }
+    [128, 169].forEach(function (x) {
+      g.fillStyle = P.woodDark; g.fillRect(x, 73, 14, 15);
+      g.fillStyle = '#ffcb68';
+      for (var j = 0; j < 4; j++) g.fillRect(x + 1 + j % 2 * 7, 74 + (j >> 1) * 8, 5, 5);
+    });
+    for (var step = 0; step < 10; step++) {
+      g.fillStyle = '#b6c4df';
+      g.fillRect(155 + (step % 2) * 6 + step, 102 + step * 5, 4, 2);
+    }
+    g.fillStyle = '#fff';
+    for (var s = 0; s < 190; s++) g.fillRect(hash(s, 1) * 2 * W | 0, hash(s, 2) * 2 * H | 0, 1 + s % 2, 1);
     // two little hearts
     g.fillStyle = P.pink; g.fillRect(158, 30, 4, 4); g.fillRect(164, 30, 4, 4); g.fillRect(156, 32, 16, 4); g.fillRect(160, 36, 8, 3); g.fillRect(162, 39, 4, 2);
-  }
-  function drawMini(g, x, y, t) {
-    g.fillStyle = P.woodDark; g.fillRect(x + 5, y + 10, 4, 10);
-    g.fillStyle = P.grassDark; g.fillRect(x, y, 14, 12);
-    g.fillStyle = P.grass; g.fillRect(x + 1, y - 1, 12, 12);
-    g.fillStyle = P.grassLite; g.fillRect(x + 3, y - 3, 8, 8);
   }
 
   /* ---------------- update loop ---------------- */
