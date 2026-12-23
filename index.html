@@ -932,6 +932,7 @@ body.locked { overflow: hidden; }
 }
 </style>
 <link rel="stylesheet" href="christmas.css">
+<link rel="stylesheet" href="winter.css">
 <script src="https://www.gstatic.com/firebasejs/12.17.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.17.1/firebase-database-compat.js"></script>
 <script>
@@ -946,23 +947,20 @@ body.locked { overflow: hidden; }
   });
 </script>
 </head>
-<body>
+<body class="locked">
 
 <img class="bg-sprite s-gengar" src="gengar-mini.png" alt="">
 <img class="bg-sprite s-clefairy" src="clefairy-mini.png" alt="">
 
-<div class="container">
+<div class="container" inert>
+  <button id="music" class="winter-btn" aria-label="Christmas music and sounds" aria-pressed="false">♫</button>
 
   <div class="header">
     <div class="mascots">
-      <div class="mascot">
-        <img class="mascot-img gengar" src="gengar.png" alt="gengar">
-        <div class="mascot-tag">gengar</div>
-      </div>
-      <div class="mascot">
-        <img class="mascot-img clefairy" src="clefairy.png" alt="clefairy">
-        <div class="mascot-tag">clefairy</div>
-      </div>
+      <button class="winter-btn buddy" id="gengar" aria-label="Throw a snowball from Gengar"><img src="gengar.png" alt=""></button>
+      <button class="winter-btn" id="together" aria-label="Bring us closer">♥</button>
+      <button class="winter-btn buddy" id="clefairy" aria-label="Throw a snowball from Clefairy"><img src="clefairy.png" alt=""></button>
+      <span class="exchange" aria-hidden="true">🎁</span><span class="exchange other" aria-hidden="true">🎁</span>
     </div>
     <h1 id="namesDisplay" onclick="openNamesModal()" title="click to edit names">loading...</h1>
     <div class="subtitle">since the best day of our lives</div>
@@ -976,7 +974,7 @@ body.locked { overflow: hidden; }
   </div>
 
   <div class="panel active" id="panel-us">
-    <div class="section">
+    <div class="time-together">
       <div class="counter-wrap">
         <h3 class="counter-heading">every moment, together</h3>
         <div class="counter">
@@ -985,8 +983,36 @@ body.locked { overflow: hidden; }
           <div class="counter-unit"><div class="number" id="c-mins">0</div><div class="label">minutes</div></div>
           <div class="counter-unit"><div class="number" id="c-secs">0</div><div class="label">seconds</div></div>
         </div>
-        <div class="counter-sub">we've been collecting time since <b id="startDateLabel">the beginning</b> &mdash; and every second of it is ours</div>
+        <div class="counter-sub">since <b id="startDateLabel">the beginning</b> ♡</div>
       </div>
+    </div>
+    <div id="surprises">
+      <p id="greeting"></p>
+      <div class="keepsakes">
+        <button id="letter" class="winter-btn" aria-haspopup="dialog">
+          <span class="mail"><img src="envelope.svg" alt=""></span>
+          <span>open my letter</span>
+        </button>
+        <button id="coffee" class="winter-btn" aria-label="Reheat the coffee">
+          <svg viewBox="0 0 120 102" width="100" aria-hidden="true">
+            <path class="steam" d="M37 33q-9-8 0-17t0-14M55 32q-10-6 0-15M72 33q-9-8 0-17" stroke="#fff4e0" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <ellipse cx="56" cy="93" rx="53" ry="7" fill="#ffe5c0"/>
+            <path d="M87 49Q117 39 111 60Q107 77 86 76" stroke="#e36763" fill="none" stroke-width="8"/>
+            <path d="M15 43H94Q95 95 69 95H40Q14 95 15 43" fill="#bd334a" stroke="#ff9790" stroke-width="2"/>
+            <ellipse cx="54.5" cy="43" rx="39" ry="8" fill="#66382e" stroke="#ffe0bf" stroke-width="4"/>
+            <path d="M55 82C27 65 49 53 55 66C63 53 83 65 55 82" fill="#ffe9d0"/>
+          </svg>
+          <span>reheat coffee</span>
+        </button>
+      </div>
+      <p id="coffeeLine" role="status"></p>
+      <button id="christmasGift" class="winter-btn action" hidden>🎁 a little extra for Christmas</button>
+      <div class="affection">
+        <button class="winter-btn action" id="kiss">♥ send a kiss</button>
+        <button class="winter-btn action" id="miss">i miss you ♡</button>
+      </div>
+      <div id="inbox" role="status"></div>
+      <button class="winter-btn" id="identity">who’s here?</button>
     </div>
   </div>
 
@@ -1095,6 +1121,13 @@ body.locked { overflow: hidden; }
 
 </div>
 
+<dialog id="winterDialog" aria-labelledby="winterTitle">
+  <button id="closeWinter" aria-label="Close">×</button>
+  <h2 id="winterTitle"></h2>
+  <div id="winterBody"></div>
+</dialog>
+<button id="shootingStar" class="winter-btn" hidden aria-label="Catch a shooting star">✦</button>
+<div id="winterToast" role="status"></div>
 <div class="modal-overlay" id="storyModal">
   <div class="modal">
     <h3 id="storyModalTitle">add to our story</h3>
@@ -1167,7 +1200,7 @@ body.locked { overflow: hidden; }
   </div>
 </div>
 
-<div class="lock-screen" id="lockScreen">
+<div class="lock-screen active" id="lockScreen">
   <div class="lock-box">
     <div class="lock-duo">
       <img class="g" src="gengar-mini.png" alt="">
@@ -1183,6 +1216,8 @@ body.locked { overflow: hidden; }
   </div>
 </div>
 
+<script src="winter-audio.js"></script>
+<script src="winter.js"></script>
 <script>
 (function() {
   'use strict';
@@ -1206,6 +1241,7 @@ body.locked { overflow: hidden; }
   var names = { name1: 'you', name2: 'your person' };
   function updateNamesDisplay() {
     document.getElementById('namesDisplay').textContent = names.name1 + ' & ' + names.name2;
+    document.dispatchEvent(new Event('namesupdated'));
   }
   db.ref(ROOT + '/names').on('value', function(snap) {
     if (snap.val()) names = snap.val();
@@ -1477,13 +1513,19 @@ body.locked { overflow: hidden; }
   function passwordOk(input) {
     return fnv1a(input, 2166136261) + fnv1a(input, (2166136261 ^ 0x9e3779b9) >>> 0) === PASSWORD_HASH;
   }
+  var winter = initWinter(db.ref(ROOT + '/kisses'), function() { return [names.name1, names.name2]; });
+  function showSite() {
+    document.getElementById('lockScreen').classList.remove('active');
+    document.body.classList.remove('locked');
+    document.querySelector('.container').inert = false;
+    winter.open();
+  }
   window.tryUnlock = function() {
     var el = document.getElementById('lockInput');
     var err = document.getElementById('lockErr');
     if (passwordOk(el.value)) {
       try { localStorage.setItem(LOCK_KEY, 'yes'); } catch (e) {}
-      document.getElementById('lockScreen').classList.remove('active');
-      document.body.classList.remove('locked');
+      showSite();
       el.value = '';
       err.textContent = '';
     } else {
@@ -1493,6 +1535,8 @@ body.locked { overflow: hidden; }
     }
   };
   window.lockSite = function() {
+    winter.close();
+    document.querySelector('.container').inert = true;
     try { localStorage.removeItem(LOCK_KEY); } catch (e) {}
     document.getElementById('lockScreen').classList.add('active');
     document.getElementById('lockInput').value = '';
@@ -1505,7 +1549,8 @@ body.locked { overflow: hidden; }
   (function() {
     var open = false;
     try { open = localStorage.getItem(LOCK_KEY) === 'yes'; } catch (e) {}
-    if (!open) {
+    if (open) showSite();
+    else {
       document.getElementById('lockScreen').classList.add('active');
       document.body.classList.add('locked');
       document.getElementById('lockInput').focus();

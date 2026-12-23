@@ -1,0 +1,124 @@
+body {
+  background:radial-gradient(ellipse at 50% 25%,#ed89b449,transparent 46%),
+    linear-gradient(#161931,#43315a 40%,#834967 78%,#c77d84) fixed;
+}
+body:not(.locked) {background-attachment:fixed}
+body:not(.locked)::after {position:absolute}
+.container {padding-bottom:clamp(170px,25vw,370px)}
+body:not(.locked) .container::after {
+  content:"";position:absolute;bottom:0;left:50%;width:100vw;transform:translateX(-50%);
+  height:clamp(180px,30vw,420px);pointer-events:none;
+  background:url(village.svg) center bottom / 100% auto no-repeat;
+}
+[hidden] {display:none!important}
+.winter-btn,#winterDialog button {
+  border:0;background:none;color:#fff4e3;cursor:pointer;line-height:1.3;
+  font:600 1.1rem 'Baloo 2',sans-serif;
+}
+.winter-btn:focus-visible,#winterDialog button:focus-visible {outline:3px solid #ffc45f;outline-offset:4px}
+.header {padding:clamp(84px,11vw,100px) 0 16px}
+.header h1 {font-size:clamp(2rem,7.6vw,3.55rem);overflow-wrap:anywhere}
+.header .subtitle {font:600 clamp(.97rem,3.5vw,1.22rem) Nunito,sans-serif;color:#ffe1cd}
+.mascots {
+  --size:clamp(100px,32vw,167px);
+  width:fit-content;margin:0 auto 8px;padding:calc(.21 * var(--size)) 0 0;
+  align-items:center;gap:0;isolation:isolate;
+}
+.mascots::before {display:none}
+.buddy {width:var(--size);position:relative;transition:translate .55s ease}
+.buddy img {display:block;width:100%}
+.buddy::after {content:"";position:absolute;inset:auto 0 0;aspect-ratio:240/287;background:url(santa-hat.svg) center/contain no-repeat}
+#gengar {transform:rotate(-8deg)}
+#clefairy {width:calc(.92 * var(--size));transform:rotate(8deg)}
+#clefairy::after {background-image:url(velvet-bow.svg);aspect-ratio:218/263}
+#together {width:44px;height:48px;color:#ff9daf;font-size:2rem;text-shadow:0 0 18px #ffa6a1;position:relative;top:calc(-.25 * var(--size));z-index:2}
+.close-up #gengar {translate:23% 0}
+.close-up #clefairy {translate:-23% 0}
+.close-up #together {transform:translateY(-56%) scale(1.15)}
+#music {
+  position:absolute;right:16px;top:70px;width:44px;height:44px;border-radius:50%;
+  font-size:1.55rem;color:#ffe8b7;background:#382541aa;border:1px solid #ffdb9c99;z-index:2;
+}
+#music[aria-pressed=false]::after {content:"";position:absolute;width:25px;height:2px;top:50%;left:9px;transform:rotate(-45deg);background:#ffd098}
+.nav-tabs {display:flex;flex-wrap:nowrap;gap:clamp(1px,1vw,12px);margin:8px 0 22px}
+.nav-tab,.nav-tab:hover {font-size:clamp(.89rem,3.85vw,1.25rem);padding:7px clamp(4px,2vw,20px);color:#fff4e6;background:none;border:none;white-space:nowrap}
+.nav-tab:hover {background:#fff2}
+.nav-tab.active {background:#fff1dc;color:#953354;box-shadow:none;padding-inline:clamp(10px,4vw,25px)}
+#panel-us {color:#fff1db;text-align:center}
+.time-together {max-width:560px;margin:auto}
+.time-together::before {content:"✦";display:block;color:#ffdb93;line-height:1.2;background:linear-gradient(90deg,transparent,#ffd6b480 42%,transparent 42% 58%,#ffd6b480 58%,transparent) center/100% 1px no-repeat}
+.counter-wrap::after {display:none}
+.counter-heading {margin:14px 0;color:inherit;font-size:clamp(1.24rem,4.7vw,1.7rem)}
+.counter {display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.counter-unit {min-width:0;background:none;box-shadow:none;padding:0 4px;border:0;border-radius:0}
+.counter-unit+.counter-unit {border-left:1px solid #ffe8c360}
+.counter-unit .number {font-weight:700;font-size:clamp(1.9rem,7.9vw,2.85rem);-webkit-text-fill-color:#fff1db}
+.counter-unit .label {color:#ffe0cc;letter-spacing:0;text-transform:lowercase;font-weight:700;font-size:.95rem;margin:0}
+.counter-sub,.counter-sub b {font-weight:500;color:#ffddca;font-size:1rem}
+#surprises {margin:22px auto 36px}
+#greeting,#coffeeLine,#inbox {font:600 1.16rem/1.35 'Baloo 2',sans-serif}
+.keepsakes,.affection {display:flex;align-items:end;justify-content:center;gap:clamp(16px,5vw,46px);margin-top:16px}
+.keepsakes button {display:grid;justify-items:center;gap:7px;min-width:120px}
+.mail {display:block;width:108px;position:relative;transform:rotate(-7deg);margin-bottom:5px}
+.mail::before,.mail::after {content:"";position:absolute;inset:0;background:#a02f42;border-radius:5px}
+.mail::after {background:#ffe9bb;clip-path:polygon(0 0,100% 0,50% 70%);transform-origin:top;transition:transform .35s}
+.mail img {position:relative;width:100%;display:block;z-index:1}
+.mail::after {z-index:2}
+.mail::before {inset:-1px 0 0}
+.mail img {z-index:3;pointer-events:none}
+#letter.open .mail::after {transform:rotateX(170deg)}
+#letter.open .mail {transform:rotate(0)}
+#coffee svg {width:88px;overflow:visible}
+.steam {animation:steam 2.3s infinite}
+.cold .steam {visibility:hidden}
+@keyframes steam {0%,100% {opacity:.25}50% {opacity:.95;transform:translateY(-5px)}}
+#coffeeLine {min-height:1.4em;font-size:1rem;margin-top:8px}
+.affection {gap:12px;margin:6px auto 12px}
+.winter-btn.action,.winter-btn#christmasGift {
+  padding:10px 19px;border-radius:30px;background:#fff0d9;color:#9e3046;
+  font-size:clamp(.95rem,4vw,1.13rem);box-shadow:0 4px 0 #57203866;
+}
+.winter-btn:hover {filter:brightness(1.09)}
+#christmasGift {margin:8px auto 16px}
+#identity {font:600 .91rem Nunito,sans-serif;text-decoration:underline;text-underline-offset:4px;padding:10px}
+#inbox {overflow-wrap:anywhere}
+#inbox button {padding:8px;background:none;color:inherit;font:inherit;cursor:pointer;border:none;text-decoration:underline}
+#winterDialog {
+  margin:auto;border:0;border-radius:24px;padding:40px 24px 28px;width:min(90vw,410px);
+  text-align:center;background:linear-gradient(#fff9eb,#ffe4bf);color:#693440;
+  outline:1.5px dashed #d39977;outline-offset:-9px;box-shadow:0 20px 70px #240c30aa;
+}
+#winterDialog[open] {animation:unfold .4s ease-out}
+@keyframes unfold {from {transform:translateY(50px) scale(.8) rotate(-4deg);opacity:0}}
+#winterDialog::backdrop {background:#201326b8;backdrop-filter:blur(5px)}
+#winterTitle {font-size:1.65rem;overflow-wrap:anywhere}
+#winterBody {white-space:pre-line;font:600 1.2rem/1.55 'Baloo 2',sans-serif;overflow-wrap:anywhere}
+#winterDialog button {padding:10px 18px;background:#ae2c46;border-radius:32px;margin:10px 4px;color:#fff4dc;max-width:95%;overflow-wrap:anywhere}
+#winterDialog #closeWinter {background:none;color:#863b42;position:absolute;right:12px;top:12px;font:1.65rem Nunito;margin:0;padding:0;width:40px;height:40px}
+#winterDialog.note::before {content:"";display:block;background:url(holly.svg) center/contain no-repeat;height:36px;margin-bottom:10px}
+.note #winterBody::after {content:"";display:block;background:url(envelope.svg) center/contain no-repeat;height:58px;margin:18px auto 0}
+#winterDialog #hold {touch-action:none;user-select:none;-webkit-user-select:none;position:relative;min-width:170px;background:linear-gradient(90deg,#156352 var(--progress,0%),#aa2545 0)}
+.particle-winter,#winterToast,#shootingStar {position:fixed;pointer-events:none;z-index:80}
+.particle-winter {color:#ffacbc;font-size:25px;text-shadow:0 0 8px #fff8;line-height:1}
+#winterToast:not(:empty) {left:50%;bottom:8%;transform:translateX(-50%);border-radius:18px;background:#412136f5;padding:12px 20px;text-align:center;width:max-content;max-width:88vw;color:#fff4e3;font-weight:700}
+#shootingStar {pointer-events:auto;font-size:40px;color:#fff3be;text-shadow:0 0 15px #ffb457;width:54px;height:54px;line-height:1;left:0;top:14%;animation:shoot 6s linear forwards}
+#shootingStar::before {content:"";position:absolute;width:100px;height:3px;right:34px;top:22px;transform:rotate(17deg);transform-origin:right;background:linear-gradient(90deg,transparent,#ffe8aa)}
+@keyframes shoot {from{transform:translate(-50px,0)}to{transform:translate(104vw,35vh)}}
+.exchange {display:none;position:absolute;pointer-events:none;top:81%;font-size:24px}
+.christmas-day .exchange {display:block;animation:swap 9s infinite both}
+.christmas-day .exchange.other {animation-direction:reverse;animation-delay:-.5s}
+@keyframes swap {0%,42% {left:15%}50% {top:48%}58%,100% {left:75%}}
+body.christmas-day::after {background:url(lights.svg) left -19px repeat-x,url(lights.svg) center top repeat-x}
+.locked #shootingStar,.locked #winterToast,.locked .particle-winter {display:none}
+@media(max-width:600px){
+  #music {top:59px;right:10px}
+  .container {padding-bottom:145px}
+  body:not(.locked) .container::after {background-size:120% auto}
+  .footer {padding:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .buddy,.mail::after {transition:none}
+  .steam,#winterDialog[open],.christmas-day .exchange,#shootingStar {animation:none}
+  .exchange {left:15%}.exchange.other {left:75%}
+  #shootingStar {left:7%;top:24%}
+}

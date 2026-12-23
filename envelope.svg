@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-184 10 368 145">
+<defs><g id="heart"><path d="M0 17C-39-5-12-26 0-10C12-26 39-5 0 17" fill="#ff91a4"/><ellipse cx="-11" cy="-7" rx="4" ry="2" fill="#ffdbd9" transform="rotate(-32 -11 -7)"/></g>
+ <radialGradient id="wax" cx=".35" cy=".2"><stop stop-color="#f45159"/><stop offset="1" stop-color="#9a1836"/></radialGradient>
+</defs><path d="M-182 13L0 109L182 13V151H-182Z" fill="#c74450"/>
+ <path d="M-182 13L-21 98M182 13L21 98" fill="none" stroke="#ffb88b" stroke-width="3"/>
+ <path d="M-182 151L-18 72Q0 62 18 72L182 151Z" fill="#e36160" stroke="#a73343" stroke-width="2"/>
+ <path d="M-182 140H182" stroke="#ffcf96" stroke-width="2" stroke-dasharray="6 6"/>
+ <circle cy="101" r="29" fill="#842236"/>
+ <circle cy="98" r="28" fill="url(#wax)" stroke="#ffb475" stroke-width="2"/>
+ <circle cy="98" r="21" stroke="#ff9e7e" fill="none" stroke-width="1.5"/>
+ <use href="#heart" transform="translate(0 98) scale(.7)"/>
+ </svg>
