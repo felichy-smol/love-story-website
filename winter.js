@@ -108,7 +108,7 @@ function initWinter(kisses, names) {
   ];
   let wish = Math.floor(Math.random() * wishes.length);
   function shoot() {
-    if (!open || document.hidden || dialog.open || $('albumDialog').open || document.querySelector('.modal-overlay.active')) return;
+    if (!open || document.hidden || dialog.open || $('albumDialog').open || document.body.classList.contains('playing-chess') || document.querySelector('.modal-overlay.active')) return;
     const star = $('shootingStar');
     star.hidden = false;
     starTimer = setTimeout(() => { star.hidden = true; }, 6000);
@@ -228,10 +228,11 @@ function initWinter(kisses, names) {
       });
   }
   function choose(sendAfter) {
-    show('who’s here?', 'pick your name on this browser to send and receive kisses.\n');
+    show('who’s here?', 'pick your name on this browser for chess and kisses.\n');
     names().forEach((name, i) => button(body, name, () => {
       role = String(i);
       preference('person', role);
+      document.dispatchEvent(new Event('personchanged'));
       dialog.close();
       connect();
       if (sendAfter) send();
@@ -242,6 +243,8 @@ function initWinter(kisses, names) {
   document.addEventListener('namesupdated', renderInbox);
   let firstStar;
   return {
+    person: () => role,
+    pickPerson: () => choose(false),
     restore: album.restore,
     open(password) {
       open = true;

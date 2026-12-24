@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200" viewBox="0 0 600 200" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="lilac" x2=".15" y2="1">
+   <stop stop-color="#fff5ff"/><stop offset=".52" stop-color="#e6ccff"/><stop offset="1" stop-color="#b483ed"/>
+  </linearGradient>
+  <linearGradient id="midnight" x2=".15" y2="1">
+   <stop stop-color="#506cba"/><stop offset=".52" stop-color="#263d80"/><stop offset="1" stop-color="#142356"/>
+  </linearGradient>
+  <linearGradient id="gold" x2="0" y2="1">
+   <stop stop-color="#fff7a4"/><stop offset=".6" stop-color="#ffc04f"/><stop offset="1" stop-color="#ed8355"/>
+  </linearGradient>
+  <g id="eyes">
+   <ellipse cx="36" cy="57" rx="5.6" ry="7.5" fill="#211538"/>
+   <ellipse cx="64" cy="57" rx="5.6" ry="7.5" fill="#211538"/>
+   <circle cx="34.5" cy="54" r="2.4" fill="white"/><circle cx="62.5" cy="54" r="2.4" fill="white"/>
+   <ellipse cx="26" cy="65" rx="6.8" ry="3.9" fill="#ff91ac"/>
+   <ellipse cx="74" cy="65" rx="6.8" ry="3.9" fill="#ff91ac"/>
+   <path d="M44 63q3 5 6-1q3 6 6 1" stroke="currentColor" stroke-width="2.6" fill="none"/>
+  </g>
+  <g id="bunny">
+   <path d="M20 88Q15 70 28 62H72Q85 70 80 88Z" fill="#9669c8" stroke="#43275e" stroke-width="4"/>
+   <path d="M17 53C6 27 8 11 19 11Q29 9 37 36Q49 32 63 36C73 6 81 8 87 14Q96 22 83 53C102 93-4 93 17 53Z" fill="url(#lilac)" stroke="#482967" stroke-width="4"/>
+   <path d="M21 43Q14 20 20 20Q25 20 30 39M70 39Q75 20 81 20Q86 21 79 43" fill="#f3a5cc"/>
+   <path d="M31 45Q39 40 47 40" fill="none" stroke="#fff9ff" stroke-width="4"/>
+   <use href="#eyes" color="#522848"/>
+   <g stroke="#482967" stroke-width="3.4" fill="url(#lilac)">
+    <ellipse cx="32" cy="83" rx="9" ry="8"/><ellipse cx="68" cy="83" rx="9" ry="8"/>
+    <path d="M11 92l4-7h70l4 7q0 3-5 3H16q-5 0-5-3Z"/>
+   </g>
+  </g>
+  <g id="kitten">
+   <path d="M20 88Q15 70 28 62H72Q85 70 80 88Z" fill="#18214e" stroke="#111637" stroke-width="4"/>
+   <path d="M14 49L12 21Q12 14 19 17L38 32Q50 29 62 32L81 17Q88 14 88 21L86 49C107 92-7 92 14 49Z" fill="url(#midnight)" stroke="#111637" stroke-width="4"/>
+   <path d="M19 41L18 24L31 35M69 35L82 24L81 41" fill="#ed9ec4"/>
+   <path d="M36 50a6 7 0 1 0 .1 14a6 7 0 1 0-.1-14M64 50a6 7 0 1 0 .1 14a6 7 0 1 0-.1-14" stroke="#bfe7ff" stroke-width="2.4"/>
+   <path d="M44 38l4 5m5-5 3 4" stroke="#859be2" stroke-width="3.8"/>
+   <use href="#eyes" color="#fff4e8"/>
+   <path d="M20 62l-11-3m11 8-11 3m71-8 11-3m-11 8 11 3" stroke="#131c45" stroke-width="3"/>
+   <g stroke="#111637" stroke-width="3.4" fill="url(#midnight)">
+    <ellipse cx="32" cy="83" rx="9" ry="8"/><ellipse cx="68" cy="83" rx="9" ry="8"/>
+    <path d="M11 92l4-7h70l4 7q0 3-5 3H16q-5 0-5-3Z"/>
+   </g>
+  </g>
+  <g id="pawn">
+   <path d="M49 32Q46 18 53 12" fill="none" stroke="#28454c" stroke-width="4"/>
+   <path d="M49 26Q33 28 31 12Q46 9 49 26M50 20Q68 20 69 4Q51 2 50 20" fill="#8fe9af" stroke="#305d58" stroke-width="3"/>
+  </g>
+  <g id="rook" stroke="#39284d" stroke-width="3.4">
+   <path d="M26 39V26L21 23V7H34V16H44V7H56V16H66V7H79V23L74 26V39Z" fill="#ffcd91"/>
+   <path d="M26 27H74M45 37V29M60 26V18" fill="none"/>
+   <rect x="22" y="35" width="56" height="7" rx="3" fill="#e28461"/>
+  </g>
+  <g id="knight" stroke="#39284d" stroke-width="3.5">
+   <path d="M28 34Q8 16 28 6Q42-1 48 11Q34 10 46 27" fill="#f77c97"/>
+   <path d="M21 42Q22 12 46 12L60 4L62 18L83 31Q87 40 74 42L57 34Q43 30 37 42Z" fill="#84d8e6"/>
+   <path d="M41 18Q30 28 31 36" stroke="#cef9ff" fill="none"/>
+   <circle cx="57" cy="24" r="3" fill="#39284d" stroke="none"/>
+  </g>
+  <g id="bishop" stroke="#342650" stroke-width="3.6">
+   <path d="M50 6Q14 30 38 40H62Q79 31 65 19L51 31L61 15Z" fill="#fc8faf"/>
+   <circle cx="50" cy="7" r="5" fill="#fff1a0"/>
+   <rect x="27" y="35" width="46" height="8" rx="4" fill="url(#gold)"/>
+  </g>
+  <g id="queen" stroke="#50304c" stroke-width="3.4">
+   <path d="M24 37L15 12L38 24L50 5L62 24L85 12L76 37Z" fill="url(#gold)"/>
+   <g fill="#ff94b1"><circle cx="15" cy="13" r="5"/><circle cx="85" cy="13" r="5"/><circle cx="50" cy="7" r="5"/></g>
+   <rect x="22" y="35" width="56" height="8" rx="4" fill="url(#gold)"/>
+   <path d="M50 38C32 26 45 21 50 27C55 21 68 26 50 38" fill="#fa518a" stroke-width="2"/>
+  </g>
+  <g id="king" stroke="#392340" stroke-width="3.5">
+   <path d="M26 37Q8 7 50 20Q92 7 74 37Z" fill="#dc4468"/>
+   <path d="M45 3H55V10H63V18H55V36H45V18H37V10H45Z" fill="url(#gold)"/>
+   <rect x="21" y="34" width="58" height="9" rx="4" fill="url(#gold)"/>
+  </g>
+ </defs>
+ <g transform="translate(9 17) scale(.82)"><use href="#bunny"/><use href="#pawn"/></g>
+ <g transform="translate(100)"><use href="#bunny"/><use href="#rook"/></g>
+ <g transform="translate(200)"><use href="#bunny"/><use href="#knight"/></g>
+ <g transform="translate(300)"><use href="#bunny"/><use href="#bishop"/></g>
+ <g transform="translate(400)"><use href="#bunny"/><use href="#queen"/></g>
+ <g transform="translate(500)"><use href="#bunny"/><use href="#king"/></g>
+ <g transform="translate(9 117) scale(.82)"><use href="#kitten"/><use href="#pawn"/></g>
+ <g transform="translate(100 100)"><use href="#kitten"/><use href="#rook"/></g>
+ <g transform="translate(200 100)"><use href="#kitten"/><use href="#knight"/></g>
+ <g transform="translate(300 100)"><use href="#kitten"/><use href="#bishop"/></g>
+ <g transform="translate(400 100)"><use href="#kitten"/><use href="#queen"/></g>
+ <g transform="translate(500 100)"><use href="#kitten"/><use href="#king"/></g>
+</svg>

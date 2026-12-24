@@ -934,6 +934,7 @@ body.locked { overflow: hidden; }
 <link rel="stylesheet" href="christmas.css">
 <link rel="stylesheet" href="winter.css">
 <link rel="stylesheet" href="album.css">
+<link rel="stylesheet" href="chess/board.css">
 <script src="https://www.gstatic.com/firebasejs/12.17.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.17.1/firebase-database-compat.js"></script>
 <script>
@@ -968,10 +969,11 @@ body.locked { overflow: hidden; }
   </div>
 
   <div class="nav-tabs">
-    <div class="nav-tab active" data-panel="us">us &hearts;</div>
-    <div class="nav-tab" data-panel="story">our story</div>
-    <div class="nav-tab" data-panel="wellness">wellness</div>
-    <div class="nav-tab" data-panel="gallery">our gallery</div>
+    <button class="nav-tab active" data-panel="us">us &hearts;</button>
+    <button class="nav-tab" data-panel="story">our story</button>
+    <button class="nav-tab" data-panel="wellness">wellness</button>
+    <button class="nav-tab" data-panel="gallery">our gallery</button>
+    <button class="nav-tab" data-panel="chess" id="chessTab">chess</button>
   </div>
 
   <div class="panel active" id="panel-us">
@@ -1020,6 +1022,35 @@ body.locked { overflow: hidden; }
       <div id="inbox" role="status"></div>
       <button class="winter-btn" id="identity">who’s here?</button>
     </div>
+  </div>
+
+  <div class="panel" id="panel-chess">
+    <div class="chess-card">
+      <header class="chess-top">
+        <h2>chess for two</h2>
+        <button id="chessMe">pick your name</button>
+      </header>
+      <div id="chessStatus" role="status">opening the board…</div>
+      <div class="chess-player" id="chessTop"></div>
+      <div id="chessBoard" role="group" aria-label="Chessboard"></div>
+      <div class="chess-player" id="chessBottom"></div>
+      <p id="chessHint" aria-live="polite"></p>
+      <div id="chessActions"></div>
+      <details class="chess-info">
+        <summary>meet the pieces</summary>
+        <div id="pieceGuide"></div>
+        <p>Lavender bunnies go first. Tap a piece and then a highlighted square. To castle, move your king two squares toward the rook.</p>
+      </details>
+      <details class="chess-info">
+        <summary id="historyTitle">our moves</summary>
+        <ol id="chessHistory"></ol>
+      </details>
+    </div>
+    <dialog id="chessChoice" aria-labelledby="choiceTitle">
+      <h3 id="choiceTitle"></h3>
+      <div id="choiceButtons"></div>
+      <button id="choiceCancel">cancel</button>
+    </dialog>
   </div>
 
   <div class="panel" id="panel-story">
@@ -1250,7 +1281,7 @@ body.locked { overflow: hidden; }
 
 <script src="winter-audio.js"></script>
 <script src="album.js?v=2"></script>
-<script src="winter.js?v=2"></script>
+<script src="winter.js?v=chess1"></script>
 <script>
 (function() {
   'use strict';
@@ -1318,6 +1349,7 @@ body.locked { overflow: hidden; }
 
   /* ── Panels ── */
   window.showPanel = function(id) {
+    document.body.classList.toggle('playing-chess', id === 'chess');
     var panels = document.querySelectorAll('.panel');
     for (var i = 0; i < panels.length; i++) panels[i].classList.remove('active');
     document.getElementById('panel-' + id).classList.add('active');
@@ -1547,11 +1579,25 @@ body.locked { overflow: hidden; }
     return fnv1a(input, 2166136261) + fnv1a(input, (2166136261 ^ 0x9e3779b9) >>> 0) === PASSWORD_HASH;
   }
   var winter = initWinter(db.ref(ROOT + '/kisses'), function() { return [names.name1, names.name2]; });
+  var chessBoard;
+  async function connectChess() {
+    try {
+      const { createBoard } = await import('./chess/board.js');
+      if (document.body.classList.contains('locked')) return;
+      if (!chessBoard) chessBoard = createBoard(db.ref(ROOT + '/chess'), db.ref('.info/connected'),
+        winter, function() { return [names.name1, names.name2]; });
+      chessBoard.open();
+    } catch (error) {
+      document.getElementById('chessStatus').textContent = 'couldn’t load chess. refresh to retry.';
+      console.error('Chess failed to start', error);
+    }
+  }
   function showSite(password) {
     document.getElementById('lockScreen').classList.remove('active');
     document.body.classList.remove('locked');
     document.querySelector('.container').inert = false;
     winter.open(password);
+    connectChess();
   }
   window.tryUnlock = function() {
     var el = document.getElementById('lockInput');
@@ -1568,6 +1614,7 @@ body.locked { overflow: hidden; }
     }
   };
   window.lockSite = function() {
+    if (chessBoard) chessBoard.close();
     winter.close();
     document.querySelector('.container').inert = true;
     try { localStorage.removeItem(LOCK_KEY); } catch (e) {}
@@ -1582,7 +1629,9 @@ body.locked { overflow: hidden; }
   (async function() {
     var open = false;
     try { open = localStorage.getItem(LOCK_KEY) === 'yes'; } catch (e) {}
-    if (open && await winter.restore()) showSite();
+    const restored = open && await winter.restore();
+    if (!document.body.classList.contains('locked')) return;
+    if (restored) showSite();
     else {
       document.getElementById('lockScreen').classList.add('active');
       document.body.classList.add('locked');
