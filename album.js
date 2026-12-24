@@ -1,15 +1,38 @@
 function initAlbum(onActive) {
   const $ = id => document.getElementById(id);
-  const dialog = $('albumDialog'), form = $('albumUnlock'), deck = $('albumDeck');
+  const dialog = $('albumDialog');
   const player = $('albumAudio'), scrub = $('songSeek'), play = $('playSong');
   const songs = Array.from($('songs').children);
   const status = text => { $('albumStatus').textContent = text; };
   const clock = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2,'0')}`;
-  let baseKey, selected = 0, loaded = -1, url, request;
-  function remember(password) {
-    // Keep only an in-memory non-exportable key. Never send or persist the password.
-    baseKey = password && crypto.subtle?.importKey('raw', new TextEncoder().encode(password),
+  let albumKey, selected = 0, loaded = -1, url, request;
+  // Public salt from the header of this album's three encrypted files.
+  const salt = 'sBPWyKpe58UtjgTdnNkQvw==';
+  async function derive(password) {
+    const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(password),
       'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({
+      name:'PBKDF2', hash:'SHA-256', iterations:600000,
+      salt:Uint8Array.from(atob(salt), ch => ch.charCodeAt(0))
+    }, material, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  }
+  // Store only the non-exportable album key, never the website password.
+  // If storage is unavailable, the in-memory key still works until reload.
+  function keyStore(action, key) {
+    return new Promise((resolve,reject) => {
+      const db = indexedDB.open('love-story-album',1);
+      db.onupgradeneeded = () => db.result.createObjectStore('keys');
+      db.onerror = db.onblocked = () => reject(db.error);
+      db.onsuccess = () => {
+        const tx = db.result.transaction('keys', action === 'read' ? 'readonly' : 'readwrite');
+        const keys = tx.objectStore('keys');
+        const operation = action === 'read' ? keys.get(salt) :
+          action === 'save' ? keys.put(key,salt) : keys.clear();
+        tx.oncomplete = () => resolve(operation.result);
+        tx.onabort = () => reject(tx.error);
+        db.result.close();
+      };
+    }).catch(() => null);
   }
   function clearTrack() {
     request?.abort();
@@ -45,7 +68,6 @@ function initAlbum(onActive) {
     request = new AbortController();
     const {signal} = request;
     play.disabled = true;
-    form.querySelector('button').disabled = true;
     status('unwrapping…');
     try {
       const response = await fetch(`album/${track}.bin`, {signal});
@@ -53,15 +75,12 @@ function initAlbum(onActive) {
       const bytes = new Uint8Array(await response.arrayBuffer());
       if (signal.aborted) return;
       // File layout: 16-byte salt, 12-byte IV, ciphertext with GCM tag.
-      const key = await crypto.subtle.deriveKey({
-        name:'PBKDF2', hash:'SHA-256', iterations:600000, salt:bytes.subarray(0,16)
-      }, await baseKey, {name:'AES-GCM', length:256}, false, ['decrypt']);
+      const key = await albumKey;
+      if (!key || signal.aborted) return;
       const mp3 = await crypto.subtle.decrypt({
         name:'AES-GCM', iv:bytes.subarray(16,28), additionalData:Uint8Array.of(track)
       }, key, bytes.subarray(28));
       if (signal.aborted) return;
-      form.hidden = true;
-      deck.hidden = false;
       url = URL.createObjectURL(new Blob([mp3], {type:'audio/mpeg'}));
       loaded = selected;
       player.src = url;
@@ -70,18 +89,13 @@ function initAlbum(onActive) {
     } catch (error) {
       if (signal.aborted) return;
       if (error.name === 'OperationError') {
-        baseKey = null;
-        form.hidden = false;
-        deck.hidden = true;
-        status('that didn’t unlock the album. try our website password again.');
-        $('albumPass').focus();
+        status('couldn’t open this track. lock the site and sign back in.');
       } else {
         status('couldn’t load the song. check your connection and try again.');
       }
     } finally {
       if (!signal.aborted) {
         play.disabled = false;
-        form.querySelector('button').disabled = false;
       }
     }
   }
@@ -110,35 +124,37 @@ function initAlbum(onActive) {
     else status('one more time? ♡');
   };
   player.onerror = () => { if (url) status('couldn’t play this track on this device.'); };
-  form.onsubmit = event => {
-    event.preventDefault();
-    remember($('albumPass').value);
-    form.reset();
-    load(selected, true);
-  };
   $('unwrap').onclick = () => {
     onActive(true);
     status('');
-    form.hidden = !!baseKey;
-    form.querySelector('button').disabled = false;
-    deck.hidden = !baseKey;
     dialog.showModal();
     if (!crypto.subtle) {
-      form.hidden = true;
       status('open the website over HTTPS to listen.');
-    } else if (baseKey) load(0, false);
-    else $('albumPass').focus();
+    } else load(0, false);
   };
   dialog.querySelector('.album-close').onclick = () => dialog.close();
   dialog.onclose = () => {
     clearTrack();
-    form.reset();
     onActive(false);
   };
   return {
-    unlock: remember,
+    async restore() {
+      const saved = await keyStore('read');
+      if (albumKey || !saved || saved.extractable || saved.algorithm?.name !== 'AES-GCM') return false;
+      albumKey = Promise.resolve(saved);
+      return true;
+    },
+    unlock(password) {
+      const pending = derive(password).catch(() => null);
+      albumKey = pending;
+      pending.then(key => {
+        if (key && albumKey === pending) keyStore('save',key);
+      });
+    },
     lock() {
-      baseKey = null;
+      albumKey = null;
+      keyStore('clear');
+      clearTrack();
       dialog.close();
     }
   };

@@ -45,11 +45,8 @@ body:has(#albumDialog[open]) {overflow:hidden}
 @keyframes record-turn {to{transform:rotate(360deg)}}
 .playing .vinyl {animation-play-state:running}
 #albumName {font-size:clamp(1.55rem,7vw,2rem);line-height:1.15;color:#a02841}
-#albumDialog p,#albumUnlock,#albumStatus {font:700 .94rem/1.4 Nunito,sans-serif;margin:6px 0;color:#74505a}
-#albumUnlock {margin-top:18px}
-#albumUnlock input {display:block;width:100%;margin:7px auto 13px;border:1px solid #d59d78;padding:10px;font-size:16px;border-radius:12px;text-align:center}
-#albumUnlock button,#albumDialog #playSong {color:white;background:#ad2941;box-shadow:0 3px #78152e}
-#albumUnlock button {border-radius:30px;padding:12px 30px}
+#albumDialog p,#albumStatus {font:700 .94rem/1.4 Nunito,sans-serif;margin:6px 0;color:#74505a}
+#albumDialog #playSong {color:white;background:#ad2941;box-shadow:0 3px #78152e}
 .transport,.scrub {display:flex;align-items:center;justify-content:center;gap:14px}
 .transport {margin:12px auto 6px}
 .transport button {height:44px;width:44px;display:grid;place-items:center;border-radius:50%}

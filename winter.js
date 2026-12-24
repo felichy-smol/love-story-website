@@ -242,9 +242,10 @@ function initWinter(kisses, names) {
   document.addEventListener('namesupdated', renderInbox);
   let firstStar;
   return {
+    restore: album.restore,
     open(password) {
       open = true;
-      album.unlock(password);
+      if (password) album.unlock(password);
       calendar();
       hotCoffee();
       audio.setOpen(true);

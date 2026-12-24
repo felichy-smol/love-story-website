@@ -1135,12 +1135,7 @@ body.locked { overflow: hidden; }
   </div>
   <h2 id="albumName">a Christmas mixtape</h2>
   <p>i made you a whole album.<br>it’s three songs. it counts. ♡</p>
-  <form id="albumUnlock" hidden>
-    <label for="albumPass">our website password</label>
-    <input id="albumPass" type="password" autocomplete="off" required>
-    <button>unwrap ♡</button>
-  </form>
-  <div id="albumDeck" hidden>
+  <div id="albumDeck">
     <div class="transport">
       <button id="prevSong" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M3 4h3v16H3zM20 4v16L7 12z"/></svg></button>
       <button id="playSong" aria-label="Play">
@@ -1254,8 +1249,8 @@ body.locked { overflow: hidden; }
 </div>
 
 <script src="winter-audio.js"></script>
-<script src="album.js"></script>
-<script src="winter.js"></script>
+<script src="album.js?v=2"></script>
+<script src="winter.js?v=2"></script>
 <script>
 (function() {
   'use strict';
@@ -1584,10 +1579,10 @@ body.locked { overflow: hidden; }
   document.getElementById('lockInput').addEventListener('keydown', function(e) {
     if (e.key === 'Enter') { e.preventDefault(); tryUnlock(); }
   });
-  (function() {
+  (async function() {
     var open = false;
     try { open = localStorage.getItem(LOCK_KEY) === 'yes'; } catch (e) {}
-    if (open) showSite();
+    if (open && await winter.restore()) showSite();
     else {
       document.getElementById('lockScreen').classList.add('active');
       document.body.classList.add('locked');
