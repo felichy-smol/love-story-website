@@ -11,6 +11,7 @@ function initWinter(kisses, names) {
     } catch { return null; }
   }
   const audio = winterAudio($('music'), preference);
+  const album = initAlbum(active => audio.setOpen(open && !active));
   function toast(message) {
     clearTimeout(toastTimer);
     $('winterToast').textContent = message;
@@ -107,7 +108,7 @@ function initWinter(kisses, names) {
   ];
   let wish = Math.floor(Math.random() * wishes.length);
   function shoot() {
-    if (!open || document.hidden || dialog.open || document.querySelector('.modal-overlay.active')) return;
+    if (!open || document.hidden || dialog.open || $('albumDialog').open || document.querySelector('.modal-overlay.active')) return;
     const star = $('shootingStar');
     star.hidden = false;
     starTimer = setTimeout(() => { star.hidden = true; }, 6000);
@@ -241,8 +242,9 @@ function initWinter(kisses, names) {
   document.addEventListener('namesupdated', renderInbox);
   let firstStar;
   return {
-    open() {
+    open(password) {
       open = true;
+      album.unlock(password);
       calendar();
       hotCoffee();
       audio.setOpen(true);
@@ -251,6 +253,7 @@ function initWinter(kisses, names) {
     },
     close() {
       open = false;
+      album.lock();
       dialog.close();
       clearTimeout(letterTimer);
       clearTimeout(firstStar);

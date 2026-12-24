@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#152e42"/><stop offset="1" stop-color="#378480"/></linearGradient>
+  <radialGradient id="moon"><stop stop-color="#ffdc8c" stop-opacity=".7"/><stop offset="1" stop-color="#ffdc8c" stop-opacity="0"/></radialGradient>
+  <g id="tree"><path d="M0 0l-24 47h10l-18 25h13l-21 31h80L19 72h13L14 47h10Z" fill="#124b48"/>
+   <path d="M0 0l-19 38L0 28l19 10ZM-14 47l-13 19L0 54l27 12-13-19-14-6ZM-19 72l-14 22L0 79l33 15-14-22-19-5Z" fill="#d9ece2"/></g>
+  <g id="cup">
+   <path d="M68 12Q96 1 92 25Q89 40 66 40" fill="none" stroke="currentColor" stroke-width="9"/>
+   <path d="M0 2H72V30Q72 58 51 58H20Q0 58 0 30Z" fill="currentColor"/>
+   <ellipse cx="36" cy="2" rx="35" ry="8" fill="#512833" stroke="#fff2d6" stroke-width="4"/>
+   <path d="M36 47C7 29 29 14 36 28C43 14 65 29 36 47" fill="#fff4dd"/>
+  </g>
+  <path id="star" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9" fill="#ffe6aa"/>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h240v240H0z"/>
+ <circle cx="120" cy="72" r="80" fill="url(#moon)"/>
+ <circle cx="120" cy="72" r="42" fill="#ffe3a2"/>
+ <use href="#star" x="48" y="46"/><use href="#star" x="183" y="34"/><use href="#star" x="210" y="82"/><use href="#star" x="65" y="88"/>
+ <g fill="#fff3dc">
+  <circle cx="25" cy="26" r="2"/><circle cx="73" cy="32" r="3"/><circle cx="212" cy="27" r="2"/><circle cx="160" cy="104" r="2"/><circle cx="39" cy="89" r="2"/><circle cx="178" cy="70" r="3"/><circle cx="122" cy="18" r="2"/>
+  <path d="M0 135Q60 107 141 140T240 125V240H0Z"/>
+ </g>
+ <use href="#tree" x="22" y="58"/><use href="#tree" x="213" y="63"/>
+ <use href="#tree" transform="translate(177 93) scale(.65)"/><use href="#tree" transform="translate(64 83) scale(.72)"/>
+ <path d="M0 153Q62 142 122 163T240 148V240H0Z" fill="#b1d6cf"/>
+ <path d="M0 187Q64 163 152 184T240 161V240H0Z" fill="#fff3dc"/>
+ <ellipse cx="120" cy="201" rx="92" ry="11" fill="#dcb798"/>
+ <use href="#cup" transform="translate(107 140) scale(-1 1) rotate(-6)" color="#c53049"/>
+ <use href="#cup" transform="translate(133 140) rotate(6)" color="#e88762"/>
+ <path d="M77 128Q72 115 108 94C64 60 118 46 120 76C139 45 169 70 130 96Q171 112 163 128" fill="none" stroke="#fffaf0" stroke-linecap="round" stroke-width="6"/>
+ <path d="M9 9h222v222H9Z" stroke="#efcc8d" stroke-width="2" fill="none"/>
+</svg>

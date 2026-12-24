@@ -1,0 +1,80 @@
+#unwrap,#albumDialog button {border:none;cursor:pointer;font:600 1rem/1.2 'Baloo 2',sans-serif}
+#unwrap {
+  display:flex;align-items:center;text-align:left;gap:12px;margin:0 auto 24px;
+  background:linear-gradient(112deg,#fff8e6,#ffe1bb);color:#902944;
+  border:1px solid #fff8cc;border-radius:20px;padding:12px 19px;
+  outline:1.5px dashed #dd9665;outline-offset:-6px;box-shadow:0 5px #ae5661,0 12px 28px #33112644;
+  font-size:clamp(1.02rem,4.7vw,1.34rem);
+}
+#unwrap img {width:clamp(49px,14vw,68px);transform:rotate(-9deg);transition:transform .28s}
+#unwrap:hover img {transform:rotate(6deg) scale(1.1)}
+#unwrap small {display:block;font:700 .88rem Nunito,sans-serif;color:#256354;margin-top:3px}
+#unwrap span:last-child {font-size:1.9rem}
+@media(max-width:365px) {
+  #unwrap {padding-inline:13px;gap:8px}
+  #unwrap small {font-size:.8rem}
+}
+#albumDialog {
+  margin:auto;max-height:92dvh;width:min(94vw,420px);border:none;border-radius:24px;
+  color:#542737;background:linear-gradient(#fff8e7,#ffedcf);
+  text-align:center;padding:24px 20px;box-shadow:0 24px 60px #130a1f66;
+  overscroll-behavior:contain;
+}
+#albumDialog::backdrop {background:#14091ed9;backdrop-filter:blur(7px)}
+body:has(#albumDialog[open]) {overflow:hidden}
+#albumDialog[open] {animation:unfold .36s ease-out}
+#albumDialog button {color:inherit;background:none}
+#albumDialog .album-close {
+  position:absolute;right:9px;top:9px;font-size:1.8rem;line-height:1;
+  z-index:1;width:42px;height:42px;border-radius:50%;
+}
+#albumDialog button:focus-visible,#unwrap:focus-visible {outline:3px solid #e29b38;outline-offset:1px}
+.album-art {
+  position:relative;width:min(60%,220px,32vh);aspect-ratio:1.45;margin:2px auto 12px;
+  filter:drop-shadow(0 6px 6px #541b2938);
+}
+.album-art img {height:100%;display:block;position:relative;transform:rotate(-5deg);border-radius:4px}
+.vinyl {
+  right:0;top:2%;height:96%;aspect-ratio:1;position:absolute;border-radius:50%;
+  background:radial-gradient(circle,#fff6db 0 3%,#bd3951 3.5% 30%,#ffb96a 30.5% 32%,transparent 33%),
+    repeating-radial-gradient(circle,#fff1 0 1px,transparent 1px 3px),
+    conic-gradient(#171420,#454054,#1b1524 26%,#171420 52%,#454054,#171420 79%);
+  border:3px solid #231c26;animation:record-turn 6s linear infinite paused;
+}
+.vinyl::after {content:"♡";position:absolute;left:45%;top:32%;color:#fff3dc;font-size:12px}
+@keyframes record-turn {to{transform:rotate(360deg)}}
+.playing .vinyl {animation-play-state:running}
+#albumName {font-size:clamp(1.55rem,7vw,2rem);line-height:1.15;color:#a02841}
+#albumDialog p,#albumUnlock,#albumStatus {font:700 .94rem/1.4 Nunito,sans-serif;margin:6px 0;color:#74505a}
+#albumUnlock {margin-top:18px}
+#albumUnlock input {display:block;width:100%;margin:7px auto 13px;border:1px solid #d59d78;padding:10px;font-size:16px;border-radius:12px;text-align:center}
+#albumUnlock button,#albumDialog #playSong {color:white;background:#ad2941;box-shadow:0 3px #78152e}
+#albumUnlock button {border-radius:30px;padding:12px 30px}
+.transport,.scrub {display:flex;align-items:center;justify-content:center;gap:14px}
+.transport {margin:12px auto 6px}
+.transport button {height:44px;width:44px;display:grid;place-items:center;border-radius:50%}
+.transport svg {width:23px;fill:currentColor}
+#albumDialog #playSong {width:50px;height:50px}
+#albumDialog button:disabled {opacity:.55}
+#albumDialog:not(.playing) .pause-icon,.playing .play-icon {display:none}
+.scrub {font:700 .8rem Nunito,sans-serif;gap:10px;font-variant-numeric:tabular-nums;margin:4px 0 10px}
+#songSeek {accent-color:#196453;min-width:0;flex:1;height:28px;cursor:pointer}
+#songs button {
+  width:100%;display:grid;grid-template-columns:24px 1fr auto;align-items:center;text-align:left;
+  gap:9px;min-height:45px;padding:8px 10px;border-radius:12px;font-size:1.02rem;
+}
+#songs b,#songs time {font:700 .78rem Nunito,sans-serif;color:#88565a}
+#songs em {font-style:normal;color:#a32943}
+#songs button[aria-current=true] {color:#185346;background:#dce8d7}
+#songs button:hover,.transport button:hover {background:#efd7bb}
+#albumStatus:empty {display:none}
+@media(max-height:650px) {
+  #albumDialog {padding:15px 13px}
+  .album-art {width:125px}
+  #songs button {font-size:.92rem;padding:6px}
+  .transport {margin:6px auto}
+}
+@media(prefers-reduced-motion:reduce) {
+  #albumDialog[open],.vinyl {animation:none}
+  #unwrap img {transition:none}
+}
